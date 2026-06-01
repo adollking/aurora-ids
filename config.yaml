@@ -1,0 +1,14 @@
+interface: eth0
+rules: rules/default_rules.yaml
+log_level: INFO
+log_file: logs/aurora-ids.log
+
+alerts:
+  webhook_url: null          # e.g. http://localhost:8080/api/ids/alert
+  token: null                # Bearer token for Spring Boot endpoint
+
+thresholds:
+  port_scan_window: 10       # seconds
+  port_scan_limit: 20        # unique ports before alert
+  brute_force_window: 60     # seconds
+  brute_force_limit: 10      # SYN packets before alert

@@ -1,0 +1,32 @@
+rules:
+  - id: BLOCK_KNOWN_BAD
+    description: "Traffic from known malicious IP"
+    severity: CRITICAL
+    src_ips:
+      - "10.0.0.99"   # replace with real blocklist entries
+    protocols: []
+    dst_ports: []
+
+  - id: SUSPICIOUS_TELNET
+    description: "Telnet connection attempt"
+    severity: HIGH
+    src_ips: []
+    protocols: ["TCP"]
+    dst_ports: [23]
+    tcp_flags: "S"
+
+  - id: SUSPICIOUS_RDP
+    description: "RDP connection attempt from unexpected source"
+    severity: MEDIUM
+    src_ips: []
+    protocols: ["TCP"]
+    dst_ports: [3389]
+    tcp_flags: "S"
+
+  - id: MYSQL_EXPOSED
+    description: "MySQL port accessed directly"
+    severity: HIGH
+    src_ips: []
+    protocols: ["TCP"]
+    dst_ports: [3306]
+    tcp_flags: null
